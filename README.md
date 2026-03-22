@@ -3,7 +3,11 @@
 Weather App is a Python command-line application that fetches and displays current weather data for a city using Open-Meteo services.
 It provides a clean, interactive terminal experience with formatted output, real local city time, context-aware weather emoji, a perceived-weather summary, and a 3-day forecast.
 
-Partly cloudy
+## Requirements
+- Python 3.11+
+
+## Installation Instructions
+1. Clone the repository and move into the project folder:
 ```bash
 git clone <your-repo-url>
 cd weather-app
@@ -11,12 +15,14 @@ cd weather-app
 
 2. Create and activate a virtual environment:
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
 ```
 
 3. Install dependencies:
 ```bash
------------------------------------------------------------------------------ 
+pip install -r requirements.txt
 ```
 
 ## Usage Guide
@@ -88,6 +94,8 @@ Run the full test suite:
 ```bash
 python -m unittest -q
 ```
+
+The project test suite is based on Python's built-in `unittest`.
 
 ## License
 This project is released under the MIT License.
