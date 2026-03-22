@@ -1,11 +1,9 @@
 # Weather App (CLI)
 
-## Project Overview
 Weather App is a Python command-line application that fetches and displays current weather data for a city using Open-Meteo services.
-It provides a clean, interactive terminal experience with formatted output, local city time, weather emoji, and a short perceived-weather summary.
+It provides a clean, interactive terminal experience with formatted output, real local city time, context-aware weather emoji, a perceived-weather summary, and a 3-day forecast.
 
-## Installation Instructions
-1. Clone the repository and move into the project folder:
+Partly cloudy
 ```bash
 git clone <your-repo-url>
 cd weather-app
@@ -13,13 +11,12 @@ cd weather-app
 
 2. Create and activate a virtual environment:
 ```bash
-python3 -m venv .venv
 source .venv/bin/activate
 ```
 
 3. Install dependencies:
 ```bash
-pip install -r requirements.txt
+----------------------------------------------------------------------------- 
 ```
 
 ## Usage Guide
@@ -36,11 +33,11 @@ How interaction works:
 ## Example Output
 ```text
 -----------------------------------------------------------------------------
-								  🌙 🌙 🌙
-							   Naples, Italy
-						   🕒 21/03/2026 01:27
------------------------------------------------
-Clear sky
+                               🌙☁️ 🌙☁️ 🌙☁️
+                               Naples, Italy
+                            🕒 22/03/2026 01:27
+-----------------------------------------------------------------------------
+Partly cloudy
 🌡  Temperature:   16.0 °C
 🤔  Feels like:    15.2 °C
 💧  Humidity:      67 %
@@ -48,15 +45,24 @@ Clear sky
 🌙  Time of day:   Night
 
 ✨  Perceived:     The temperature feels pleasant, with light wind.
------------------------------------------------
+-----------------------------------------------------------------------------
+📅 Next 3 days
+Date         Condition               Min        Max
+Mon 23/03    Moderate rain           12.0 °C    19.0 °C
+Tue 24/03    Overcast                11.0 °C    17.5 °C
+Wed 25/03    Mainly clear            10.5 °C    18.0 °C
+-----------------------------------------------------------------------------
+
+🌍 Enter city name or enter quit to exit the app.
 ```
 
 ## Features
 - City lookup via geocoding (city name to coordinates).
 - Current weather retrieval (temperature, feels-like, humidity, wind, day/night).
-- Local city time display using the API timezone.
-- Context-aware weather emoji (includes moon for clear sky at night).
+- Real local city time display based on the city timezone.
+- Context-aware weather emoji with night variants (for clear/mainly clear/partly cloudy/overcast).
 - Perceived-weather sentence with optional umbrella suggestion when raining.
+- 3-day forecast section with human-readable weather condition, min temperature, and max temperature.
 - Continuous interactive loop for multiple city checks in one run.
 - Unit tests for API layer, display layer, and main flow.
 
@@ -75,7 +81,7 @@ This app uses two Open-Meteo endpoints (no API key required):
 
 Primary request behavior:
 - Geocoding resolves the user city input to latitude/longitude.
-- Forecast requests `current` weather variables and automatic timezone handling.
+- Forecast requests both `current` and `daily` weather variables with automatic timezone handling.
 
 ## Running Tests
 Run the full test suite:
